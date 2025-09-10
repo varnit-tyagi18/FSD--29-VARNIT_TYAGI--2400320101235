@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tables </title>
+    <style>
+        table {
+            width: 60%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        thead {
+            background-color: #ff4d4d;
+            color: white;
+        }
+
+        thead th {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+
+        tbody td,
+        tbody th {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tbody tr:hover {
+            background-color: #ffe6e6;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <table>
+        <thead>
+            <tr>
+                <th>name </th>
+                <th>salry</th>
+                <th>role</th>
+
+            </tr>
+
+        </thead>
+        <tbody>
+            <tr>
+                <td>rohan</td>
+                <td> software developer</td>
+                <td>100$</td>
+            </tr>
+            <tr>
+                <th>sonam</th>
+                <th>ml engineer</th>
+                <th>1938$</th>
+            </TR>
+
+            <tr>
+                <td colspan="3"> thank </td>
+                <td colspan="2">you</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+
+</html>

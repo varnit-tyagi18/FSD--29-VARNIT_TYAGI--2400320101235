@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>food delievery site </title>
+    <style><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Delivery – Zomato-style Landing</title>
+  <style>
+    :root{
+      --bg:#1b0f0f;       /* deep maroon */
+      --panel:#2a0f0f;    /* dark red panel */
+      --text:#fff7f7;     /* near-white */
+      --muted:#f3c1c1;    /* pale red */
+      --accent:#ef4444;   /* red-500 */
+      --accent-2:#f97316; /* orange for gradient contrast */
+      --card:#3a1212;     /* card background */
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif; color:var(--text); background:linear-gradient(180deg,#120506, var(--bg) 45%);
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px; margin-inline:auto; padding:0 16px}
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:10; backdrop-filter:saturate(140%) blur(8px);
+      background:rgba(26,6,6,.78); border-bottom:1px solid rgba(255,255,255,.04);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; padding:14px 0;
+    }
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px}
+    .brand .dot{width:12px; height:12px; border-radius:999px; background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+    nav ul{list-style:none; display:flex; gap:18px; padding:0; margin:0}
+    nav a{padding:8px 12px; border-radius:999px; font-weight:600; opacity:.95}
+    nav a:hover{background:rgba(255,255,255,.03)}
+    .cta{background:linear-gradient(90deg,var(--accent),#dc2626); padding:10px 16px; border-radius:999px; font-weight:700; color:white}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns:1.1fr .9fr; gap:24px; align-items:center; padding:48px 0 24px}
+    .hero h1{font-size:clamp(28px,4.5vw,48px); margin:0 0 12px; color:var(--text)}
+    .hero p{color:var(--muted); margin:0 0 18px; line-height:1.6}
+    .search{
+      display:flex; gap:8px; padding:8px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.04); border-radius:16px;
+    }
+    .search input{flex:1; padding:12px 14px; border:none; outline:none; background:transparent; color:var(--text)}
+    .search button{padding:12px 16px; border:none; border-radius:12px; font-weight:700; cursor:pointer; background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:white}
+    .hero-img{
+      aspect-ratio:4/3; border-radius:24px; overflow:hidden; border:1px solid rgba(255,255,255,.04);
+      background:linear-gradient(180deg, rgba(239,68,68,.12), rgba(124,6,6,.3)), url('https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+      box-shadow:0 20px 60px rgba(0,0,0,.45);
+    }
+
+    /* Features */
+    .features{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; padding:32px 0}
+    .card{background:var(--card); border:1px solid rgba(255,255,255,.04); padding:18px; border-radius:16px}
+    .card h3{margin:6px 0 8px}
+    .card p{color:var(--muted); margin:0}
+
+    /* Menu grid */
+    .menu{padding:8px 0 48px}
+    .menu h2{margin:0 0 12px}
+    .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+    .dish{background:var(--card); border:1px solid rgba(255,255,255,.04); border-radius:16px; overflow:hidden; transition:transform .18s ease, box-shadow .18s ease}
+    .dish:hover{transform:translateY(-6px); box-shadow:0 18px 40px rgba(0,0,0,.5)}
+    .dish img{width:100%; aspect-ratio:4/3; object-fit:cover; filter:contrast(.95) saturate(.95)}
+    .dish .row{display:flex; align-items:center; justify-content:space-between; padding:12px}
+    .badge{font-size:12px; padding:4px 8px; border-radius:999px; background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.24); color:var(--text)}
+    .add{border:none; padding:8px 10px; border-radius:10px; cursor:pointer; font-weight:700; background:linear-gradient(90deg,var(--accent),#dc2626); color:white}
+
+    /* Footer */
+    footer{border-top:1px solid rgba(255,255,255,.03); padding:24px 0; color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .features{grid-template-columns:1fr 1fr}
+      .grid{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:540px){
+      nav ul{display:none}
+      .features{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="dot"></span> Zomato</div>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="#order" class="cta">Order Now</a>
+    </div>
+  </header>
+
+  <main id="home" class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Order food anytime, anywhere</h1>
+        <p>Discover restaurants near you and get your favorites delivered fast. Fresh meals, safe packaging, real-time tracking.</p>
+        <form class="search" role="search" aria-label="Search restaurants">
+          <input type="text" name="q" placeholder="Search for pizza, biryani, burgers…" aria-label="Search" />
+          <button type="submit">Find Food</button>
+        </form>
+      </div>
+      <div class="hero-img" role="img" aria-label="Delicious Indian food"></div>
+    </section>
+
+    <section class="features" aria-label="Key features">
+      <article class="card">
+        <h3>⏱ 30-min avg delivery</h3>
+        <p>Lightning-fast delivery in most neighborhoods.</p>
+      </article>
+      <article class="card">
+        <h3>🛡 Safe & hygienic</h3>
+        <p>Partner restaurants follow strict hygiene standards.</p>
+      </article>
+      <article class="card">
+        <h3>📍 Live tracking</h3>
+        <p>Track your order from kitchen to your door.</p>
+      </article>
+    </section>
+
+    <section class="menu" aria-labelledby="menu-title">
+      <h2 id="menu-title">Popular near you</h2>
+      <div class="grid">
+        <div class="dish">
+          <img src="https://images.unsplash.com/photo-1604908554027-9f0f5b0a5b1a?q=80&w=1200&auto=format&fit=crop" alt="Margherita pizza" />
+          <div class="row">
+            <div>
+              <strong>Margherita Pizza</strong><div class="badge">₹199</div>
+            </div>
+            <button class="add">Add</button>
+          </div>
+        </div>
+        <div class="dish">
+          <img src="https://images.unsplash.com/photo-1559305616-3f99cd43e353?q=80&w=1200&auto=format&fit=crop" alt="Veg Biryani" />
+          <div class="row">
+            <div>
+              <strong>Veg Biryani</strong><div class="badge">₹249</div>
+            </div>
+            <button class="add">Add</button>
+          </div>
+        </div>
+        <div class="dish">
+          <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?q=80&w=1200&auto=format&fit=crop" alt="Masala Dosa" />
+          <div class="row">
+            <div>
+              <strong>Masala Dosa</strong><div class="badge">₹149</div>
+            </div>
+            <button class="add">Add</button>
+          </div>
+        </div>
+        <div class="dish">
+          <img src="https://images.unsplash.com/photo-1562967914-608f82629710?q=80&w=1200&auto=format&fit=crop" alt="Paneer Tikka" />
+          <div class="row">
+            <div>
+              <strong>Paneer Tikka</strong><div class="badge">₹179</div>
+            </div>
+            <button class="add">Add</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="container" style="padding-bottom:32px">
+      <h2>About</h2>
+      <p style="color:var(--muted)">We are a demo food delivery landing page created for learning HTML & CSS. Replace text and images with your own content.</p>
+    </section>
+
+    <section id="contact" class="container" style="padding-bottom:32px">
+      <h2>Contact</h2>
+      <p style="color:var(--muted)">Email: hello@example.com • Phone: +91 98765 43210</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="y"></span> All rights reserved.</div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    document.querySelector('.search').addEventListener('submit', function(e){
+      e.preventDefault();
+      const term = this.q.value.trim();
+      if(!term){ alert('Type a dish or restaurant'); return; }
+      alert('Searching for: '+term);
+    });
+  </script>
+</body>
+</html>
+</style>
+</head>
+<body>
+    <header>
+        <div>zomato
+   <a href="/home"></a> 
+   <a href="/about"></a> 
+   <a href="/contact"></a>       
+        </div>
+    </header>
+    <main>
+        <p>Zomato (/zoʊˈmæˈtoʊ/ or /zoʊˈmɑːˈtoʊ/)[3] is an Indian online food ordering and delivery service owned by Eternal Limited. Created in 2008 by Deepinder Goyal and Pankaj Chaddah, it began as a restaurant aggregator, providing menu information, user reviews, and recommendations, and expanding to more than 20 countries.[4] In 2015, Zomato entered the food delivery market in India, which soon after became its core business. As of 2023, it provides food delivery and table reservation options in more than 800 Indian cities, and restaurant discovery services in the UAE.[5]</p>
+        <div> order food anytime</div></main>
+    <footer>
+        copyright reserved
+    </footer>
+</body>
+</html>

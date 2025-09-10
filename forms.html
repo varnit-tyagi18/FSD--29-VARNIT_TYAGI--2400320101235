@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>forms of html</title>
+    <style>body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f9f9f9, #e0f7fa);
+    margin: 0;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+h1 {
+    text-align: center;
+    color: #00796b;
+    margin-bottom: 20px;
+}
+
+form {
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+    max-width: 400px;
+    width: 100%;
+}
+
+form div, form p {
+    margin-bottom: 15px;
+}
+
+label {
+    font-weight: 600;
+    color: #333;
+    display: block;
+    margin-bottom: 6px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #00796b;
+    box-shadow: 0 0 6px rgba(0, 121, 107, 0.3);
+}
+
+textarea {
+    resize: none;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 6px;
+}
+
+input[type="submit"] {
+    background: #00796b;
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+input[type="submit"]:hover {
+    background: #004d40;
+}
+
+
+        
+        
+    </style>
+</head>
+
+<body>
+   
+    <forms action="lik.html" >
+        
+        <h1>REGISTRATION FORM</h1>
+        <div>
+            <label for="name">Name
+                <input type="text" placeholder="plese enter your name">
+            </label>
+        </div>
+
+        <div><label for="phone">Phone</label>
+            <input id="tel;" placeholder="give me the no">
+            <div> <label for="email">Email
+
+                    <input type=" text" placeholder="enter the e-mail id">
+                </label> </div>
+            <div>
+                <label for="password">Password</label>
+                <input type="password" type="password " placeholder="enter the password" >
+            </div>
+            <div>
+                <label for="date">Date
+                    <input id="date" type="date">
+
+                </label>
+            </div>
+            <div>
+                <p>subscription model</p>
+                <input id="basics" type="radio" name="subscription " value="basics">basic
+                <label>
+                    <input id="premium" type="radio" name="subscripyion" value="premium">
+                    premium</label>
+
+            </div>
+            <div>
+                <label for="comments ">Comments
+
+                </label>
+                <textarea id="comments" placeholder="enter the text" rows="5"></textarea>
+
+                <div>
+                    <label>
+                        Age<input type="number" placeholder="enter your age">
+
+                    </label>
+                </div>
+
+            </div>
+            File<input type="file">
+            language
+            :     Hindi<input type="checkbox" name="l1" value="hindi">
+            english<input type="checkbox" name="l2" value="english">
+            
+
+
+            <input type="submit"><br>
+
+            <button>Reset</button>
+            </form>
+</body>
+
+</html>
